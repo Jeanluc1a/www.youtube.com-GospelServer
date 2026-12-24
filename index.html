@@ -10,7 +10,7 @@
     *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
     a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
     header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff20}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:1.5px;font-size:1.15rem}.brand span{color:var(--gold)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:1.5px;font-size:1.15rem;display:flex;align-items:center;gap:10px}.brand img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}.brand span{color:var(--gold)}
     nav{display:flex;gap:25px;align-items:center}nav a{font-size:.93rem;color:#e8edf5}nav a:hover{color:var(--gold)}
     .menu{display:none;background:none;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:8px 12px;font-size:1.2rem}
     .hero{background:linear-gradient(110deg,#101a2bf2,#101a2b9c),radial-gradient(circle at 80% 20%,#52627b,#101a2b 60%);color:white;padding:110px 0 105px;min-height:510px;display:flex;align-items:center}
@@ -19,7 +19,7 @@
     section{padding:78px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 42px}.section-head .eyebrow{color:#a77b2d}.section-head h2{font-size:2.25rem;margin:8px 0 10px;color:var(--navy)}.section-head p{color:var(--muted);margin:0}
     .about{background:var(--cream)}.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.about h2{font-size:2.2rem;color:var(--navy);line-height:1.2}.about p{color:#586174}.verse{background:var(--navy);color:white;padding:32px;border-left:4px solid var(--gold);border-radius:7px}.verse blockquote{font-size:1.35rem;margin:0 0 12px;font-family:Georgia,serif}.verse small{color:var(--gold)}
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{border:1px solid #e8e9ed;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 8px 24px #101a2b0b}.card-top{height:155px;background:linear-gradient(135deg,#17263d,#344965);display:grid;place-items:center;color:var(--gold);font-size:2.4rem}.card-body{padding:22px}.card h3{margin:0 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:.95rem}
-    .videos{background:#f7f8fa}.video-box{height:170px;background:var(--navy2);display:grid;place-items:center;color:var(--gold);font-size:2.5rem}.video-box span{font-size:.8rem;display:block;color:#fff;text-align:center;margin-top:8px}
+    .videos{background:#f7f8fa}.video-frame{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}.video-body{padding:20px}.video-body h3{margin:0 0 8px;color:var(--navy)}.video-body p{margin:0;color:var(--muted);font-size:.93rem}
     .cta{background:var(--navy);color:#fff;text-align:center}.cta h2{font-size:2.3rem;margin:0 0 10px}.cta p{color:#d8dfeb;max-width:650px;margin:0 auto 25px}
     .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.contact-info{background:var(--cream);padding:30px;border-radius:8px}.contact-info h3{color:var(--navy);margin-top:0}.contact-info p{color:var(--muted)}
     form{display:grid;gap:13px}input,textarea{width:100%;padding:13px;border:1px solid #d6d9df;border-radius:5px;font:inherit}textarea{min-height:130px;resize:vertical}button[type=submit]{cursor:pointer}
@@ -30,7 +30,7 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#home">GOSPEL <span>SERVER</span></a>
+    <a class="brand" href="#home"><img src="logo.png" alt="Gospel Server logo"> <span>GOSPEL SERVER</span></a>
     <button class="menu" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
     <nav id="nav">
       <a href="#home" onclick="closeMenu()">Home</a><a href="#about" onclick="closeMenu()">About</a>
@@ -67,11 +67,11 @@
     </div>
   </section>
   <section class="videos" id="videos">
-    <div class="wrap"><div class="section-head"><div class="eyebrow">Watch and be inspired</div><h2>Latest Videos</h2><p>Add your YouTube video links below so visitors can watch directly from your website.</p></div>
+    <div class="wrap"><div class="section-head"><div class="eyebrow">Watch and be inspired</div><h2>Gospel Server Videos</h2><p>Watch messages and content from the Gospel Server YouTube channel.</p></div>
       <div class="cards">
-        <article class="card"><div class="video-box">▶<span>Featured Gospel message</span></div><div class="card-body"><h3>Featured Video 1</h3><p>Replace this card with your latest video and its link.</p></div></article>
-        <article class="card"><div class="video-box">▶<span>Bible teaching</span></div><div class="card-body"><h3>Featured Video 2</h3><p>Share a teaching, sermon, or Bible study here.</p></div></article>
-        <article class="card"><div class="video-box">▶<span>Worship and praise</span></div><div class="card-body"><h3>Featured Video 3</h3><p>Highlight another video from your channel.</p></div></article>
+        <article class="card"><iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/rNOs7LWNQSs" title="Gospel Server video 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="video-body"><h3>Gospel Server — Video 1</h3><p>Watch this message from our YouTube channel.</p></div></article>
+        <article class="card"><iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/TbeX5KhPtZk" title="Gospel Server video 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="video-body"><h3>Gospel Server — Video 2</h3><p>Watch this message from our YouTube channel.</p></div></article>
+        <article class="card"><iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/Y3oQ89fxifQ" title="Gospel Server video 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="video-body"><h3>Gospel Server — Video 3</h3><p>Watch this message from our YouTube channel.</p></div></article>
       </div>
       <div style="text-align:center;margin-top:30px"><a class="btn" href="https://www.youtube.com/@GospelServer" target="_blank" rel="noopener">Visit YouTube</a></div>
     </div>
@@ -81,7 +81,7 @@
     <div class="wrap"><div class="section-head"><div class="eyebrow">We would love to hear from you</div><h2>Contact Gospel Server</h2><p>Send a message, share a testimony, or ask a question.</p></div>
       <div class="contact-grid">
         <div class="contact-info"><h3>Stay connected</h3><p><strong>YouTube:</strong> <a href="https://www.youtube.com/@GospelServer" target="_blank" rel="noopener">youtube.com/@GospelServer</a></p><p><strong>Email:</strong> <a href="mailto:gospelserver7@gmail.com">gospelserver7@gmail.com</a></p><p><strong>Location:</strong> Rwanda</p><p>Follow Gospel Server and share the message with friends and family.</p></div>
-        <form onsubmit="sendMessage(event)"><input id="name" placeholder="Your name" required><input id="email" type="email" placeholder="Your email" required><textarea id="message" placeholder="Your message" required></textarea><button class="btn" type="submit">Prepare email</button><small style="color:#667085">This form opens your email app. Add your real email address in the website code before publishing.</small></form>
+        <form onsubmit="sendMessage(event)"><input id="name" placeholder="Your name" required><input id="email" type="email" placeholder="Your email" required><textarea id="message" placeholder="Your message" required></textarea><button class="btn" type="submit">Prepare email</button><small style="color:#667085">When you submit, your email application will open with your message ready to send.</small></form>
       </div>
     </div>
   </section>
