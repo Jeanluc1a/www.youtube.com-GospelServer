@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gospel Server — sharing the Gospel, inspiring lives, and growing in faith.">
+  <title>Gospel Server | Sharing the Gospel</title>
+  <style>
+    :root{--navy:#101a2b;--navy2:#17263d;--gold:#d6ad61;--cream:#f7f4ed;--ink:#172033;--muted:#667085}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff20}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:1.5px;font-size:1.15rem}.brand span{color:var(--gold)}
+    nav{display:flex;gap:25px;align-items:center}nav a{font-size:.93rem;color:#e8edf5}nav a:hover{color:var(--gold)}
+    .menu{display:none;background:none;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:8px 12px;font-size:1.2rem}
+    .hero{background:linear-gradient(110deg,#101a2bf2,#101a2b9c),radial-gradient(circle at 80% 20%,#52627b,#101a2b 60%);color:white;padding:110px 0 105px;min-height:510px;display:flex;align-items:center}
+    .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:bold}.hero h1{font-size:clamp(2.8rem,7vw,5.4rem);line-height:1.03;margin:18px 0;max-width:760px}.hero p{font-size:1.15rem;color:#d8dfeb;max-width:620px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:13px 22px;border-radius:5px;font-weight:bold;border:1px solid var(--gold);background:var(--gold);color:#182235}.btn.outline{background:transparent;color:white;border-color:#ffffff88}
+    section{padding:78px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 42px}.section-head .eyebrow{color:#a77b2d}.section-head h2{font-size:2.25rem;margin:8px 0 10px;color:var(--navy)}.section-head p{color:var(--muted);margin:0}
+    .about{background:var(--cream)}.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.about h2{font-size:2.2rem;color:var(--navy);line-height:1.2}.about p{color:#586174}.verse{background:var(--navy);color:white;padding:32px;border-left:4px solid var(--gold);border-radius:7px}.verse blockquote{font-size:1.35rem;margin:0 0 12px;font-family:Georgia,serif}.verse small{color:var(--gold)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{border:1px solid #e8e9ed;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 8px 24px #101a2b0b}.card-top{height:155px;background:linear-gradient(135deg,#17263d,#344965);display:grid;place-items:center;color:var(--gold);font-size:2.4rem}.card-body{padding:22px}.card h3{margin:0 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:.95rem}
+    .videos{background:#f7f8fa}.video-box{height:170px;background:var(--navy2);display:grid;place-items:center;color:var(--gold);font-size:2.5rem}.video-box span{font-size:.8rem;display:block;color:#fff;text-align:center;margin-top:8px}
+    .cta{background:var(--navy);color:#fff;text-align:center}.cta h2{font-size:2.3rem;margin:0 0 10px}.cta p{color:#d8dfeb;max-width:650px;margin:0 auto 25px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.contact-info{background:var(--cream);padding:30px;border-radius:8px}.contact-info h3{color:var(--navy);margin-top:0}.contact-info p{color:var(--muted)}
+    form{display:grid;gap:13px}input,textarea{width:100%;padding:13px;border:1px solid #d6d9df;border-radius:5px;font:inherit}textarea{min-height:130px;resize:vertical}button[type=submit]{cursor:pointer}
+    footer{background:#0b1321;color:#cbd3df;padding:28px 0}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.9rem}.foot strong{color:white}
+    @media(max-width:760px){.menu{display:block}nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy);padding:18px 4%;flex-direction:column;align-items:flex-start}nav.open{display:flex}.hero{padding:80px 0}.about-grid,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.section-head h2{font-size:1.9rem}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">GOSPEL <span>SERVER</span></a>
+    <button class="menu" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    <nav id="nav">
+      <a href="#home" onclick="closeMenu()">Home</a><a href="#about" onclick="closeMenu()">About</a>
+      <a href="#teachings" onclick="closeMenu()">Teachings</a><a href="#videos" onclick="closeMenu()">Videos</a><a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="eyebrow">Faith • Hope • Love</div>
+      <h1>Sharing the Gospel.<br><span style="color:var(--gold)">Inspiring Lives.</span></h1>
+      <p>Welcome to Gospel Server — a place to discover biblical teachings, grow in faith, and find encouragement through the message of Jesus Christ.</p>
+      <div class="actions"><a class="btn" href="#videos">Watch our videos</a><a class="btn outline" href="#about">Discover our mission</a></div>
+    </div>
+  </section>
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div><div class="eyebrow">Who we are</div><h2>Making the message of hope accessible to everyone.</h2>
+        <p>Gospel Server is a Christian media platform dedicated to sharing the Good News, biblical encouragement, worship, and teachings that help people strengthen their relationship with God.</p>
+        <p>Our desire is to encourage faith, share truth from Scripture, and connect people with messages that bring hope to everyday life.</p>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="verse"><blockquote>“Go into all the world and preach the gospel to all creation.”</blockquote><small>MARK 16:15</small></div>
+    </div>
+  </section>
+  <section id="teachings">
+    <div class="wrap"><div class="section-head"><div class="eyebrow">Grow in faith</div><h2>Explore Gospel Server</h2><p>Use these sections to guide visitors to the content they are looking for.</p></div>
+      <div class="cards">
+        <article class="card"><div class="card-top">✝</div><div class="card-body"><h3>Biblical Teachings</h3><p>Explore lessons and reflections grounded in the Word of God.</p></div></article>
+        <article class="card"><div class="card-top">♫</div><div class="card-body"><h3>Worship & Praise</h3><p>Celebrate faith through worship, praise, and uplifting messages.</p></div></article>
+        <article class="card"><div class="card-top">♡</div><div class="card-body"><h3>Faith & Inspiration</h3><p>Find encouragement to keep trusting God through every season.</p></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="videos" id="videos">
+    <div class="wrap"><div class="section-head"><div class="eyebrow">Watch and be inspired</div><h2>Latest Videos</h2><p>Add your YouTube video links below so visitors can watch directly from your website.</p></div>
+      <div class="cards">
+        <article class="card"><div class="video-box">▶<span>Featured Gospel message</span></div><div class="card-body"><h3>Featured Video 1</h3><p>Replace this card with your latest video and its link.</p></div></article>
+        <article class="card"><div class="video-box">▶<span>Bible teaching</span></div><div class="card-body"><h3>Featured Video 2</h3><p>Share a teaching, sermon, or Bible study here.</p></div></article>
+        <article class="card"><div class="video-box">▶<span>Worship and praise</span></div><div class="card-body"><h3>Featured Video 3</h3><p>Highlight another video from your channel.</p></div></article>
+      </div>
+      <div style="text-align:center;margin-top:30px"><a class="btn" href="https://www.youtube.com/@GospelServer" target="_blank" rel="noopener">Visit YouTube</a></div>
+    </div>
+  </section>
+  <section class="cta"><div class="wrap"><h2>Let the message of hope reach more people.</h2><p>Watch, learn, share, and invite others to grow in faith with Gospel Server.</p><a class="btn" href="#contact">Connect with us</a></div></section>
+  <section id="contact">
+    <div class="wrap"><div class="section-head"><div class="eyebrow">We would love to hear from you</div><h2>Contact Gospel Server</h2><p>Send a message, share a testimony, or ask a question.</p></div>
+      <div class="contact-grid">
+        <div class="contact-info"><h3>Stay connected</h3><p><strong>YouTube:</strong> <a href="https://www.youtube.com/@GospelServer" target="_blank" rel="noopener">youtube.com/@GospelServer</a></p><p><strong>Email:</strong> <a href="mailto:gospelserver7@gmail.com">gospelserver7@gmail.com</a></p><p><strong>Location:</strong> Rwanda</p><p>Follow Gospel Server and share the message with friends and family.</p></div>
+        <form onsubmit="sendMessage(event)"><input id="name" placeholder="Your name" required><input id="email" type="email" placeholder="Your email" required><textarea id="message" placeholder="Your message" required></textarea><button class="btn" type="submit">Prepare email</button><small style="color:#667085">This form opens your email app. Add your real email address in the website code before publishing.</small></form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><div><strong>GOSPEL SERVER</strong> — Sharing the Gospel. Inspiring Lives.</div><div>© <span id="year"></span> Gospel Server. All rights reserved.</div></div></footer>
+<script>
+  function toggleMenu(){const n=document.getElementById('nav');n.classList.toggle('open');document.querySelector('.menu').setAttribute('aria-expanded',n.classList.contains('open'))}
+  function closeMenu(){document.getElementById('nav').classList.remove('open')}
+  function sendMessage(e){e.preventDefault();const recipient='gospelserver7@gmail.com';const subject=encodeURIComponent('Message from Gospel Server website');const body=encodeURIComponent('Name: '+name.value+'\\nEmail: '+email.value+'\\n\\n'+message.value);location.href='mailto:'+recipient+'?subject='+subject+'&body='+body}
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
