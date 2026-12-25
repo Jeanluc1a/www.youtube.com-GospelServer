@@ -23,7 +23,7 @@
     .cta{background:var(--navy);color:#fff;text-align:center}.cta h2{font-size:2.3rem;margin:0 0 10px}.cta p{color:#d8dfeb;max-width:650px;margin:0 auto 25px}
     .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.contact-info{background:var(--cream);padding:30px;border-radius:8px}.contact-info h3{color:var(--navy);margin-top:0}.contact-info p{color:var(--muted)}
     form{display:grid;gap:13px}input,textarea{width:100%;padding:13px;border:1px solid #d6d9df;border-radius:5px;font:inherit}textarea{min-height:130px;resize:vertical}button[type=submit]{cursor:pointer}
-    footer{background:#0b1321;color:#cbd3df;padding:28px 0}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.9rem}.foot strong{color:white}
+    .daily-verse{background:linear-gradient(135deg,#101a2b,#20395b);color:#fff;text-align:center}.daily-verse .section-head h2{color:#fff}.daily-verse blockquote{font-family:Georgia,serif;font-size:clamp(1.35rem,3vw,2rem);max-width:820px;margin:0 auto 18px}.daily-verse .reference{color:var(--gold);font-weight:bold;letter-spacing:1px}.privacy-note{font-size:.88rem;color:var(--muted);background:#fff8e8;border-left:3px solid var(--gold);padding:12px;border-radius:4px}.form-card{border:1px solid #e8e9ed;border-radius:9px;padding:24px}.form-card h3{margin-top:0;color:var(--navy)}.form-card form{margin-top:15px}footer{background:#0b1321;color:#cbd3df;padding:28px 0}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.9rem}.foot strong{color:white}
     @media(max-width:760px){.menu{display:block}nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy);padding:18px 4%;flex-direction:column;align-items:flex-start}nav.open{display:flex}.hero{padding:80px 0}.about-grid,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.section-head h2{font-size:1.9rem}}
   </style>
 </head>
@@ -34,7 +34,7 @@
     <button class="menu" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
     <nav id="nav">
       <a href="#home" onclick="closeMenu()">Home</a><a href="#about" onclick="closeMenu()">About</a>
-      <a href="#teachings" onclick="closeMenu()">Teachings</a><a href="#videos" onclick="closeMenu()">Videos</a><a href="#contact" onclick="closeMenu()">Contact</a>
+      <a href="#teachings" onclick="closeMenu()">Teachings</a><a href="#daily-verse" onclick="closeMenu()">Daily Verse</a><a href="#videos" onclick="closeMenu()">Videos</a><a href="#livestream" onclick="closeMenu()">Livestream</a><a href="#prayer" onclick="closeMenu()">Prayer</a><a href="#contact" onclick="closeMenu()">Contact</a>
     </nav>
   </div>
 </header>
@@ -76,6 +76,60 @@
       <div style="text-align:center;margin-top:30px"><a class="btn" href="https://www.youtube.com/@GospelServer" target="_blank" rel="noopener">Visit YouTube</a></div>
     </div>
   </section>
+
+  <section class="daily-verse" id="daily-verse">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">A moment in the Word</div><h2>Daily Bible Verse</h2><p style="color:#d8dfeb">A Scripture reminder to encourage your walk with God.</p></div>
+      <blockquote id="dailyVerseText">“The LORD is my shepherd; I shall not want.”</blockquote>
+      <div class="reference" id="dailyVerseRef">PSALM 23:1</div>
+      <p style="color:#d8dfeb;margin-top:22px">Take a moment to read, reflect, and put God's Word into practice today.</p>
+    </div>
+  </section>
+  <section id="bible-study">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Learn and grow</div><h2>Bible Study Corner</h2><p>Simple study prompts to help you read Scripture thoughtfully.</p></div>
+      <div class="cards">
+        <article class="card"><div class="card-body"><h3>Knowing God’s Love</h3><p><strong>Read:</strong> Romans 8:38–39</p><p>Reflect: What does this passage teach about the strength and certainty of God's love?</p></div></article>
+        <article class="card"><div class="card-body"><h3>Living by Faith</h3><p><strong>Read:</strong> Hebrews 11:1–6</p><p>Reflect: How can faith shape the choices you make today?</p></div></article>
+        <article class="card"><div class="card-body"><h3>Serving Others</h3><p><strong>Read:</strong> Galatians 5:13–14</p><p>Reflect: What is one practical way to show love through service?</p></div></article>
+      </div>
+    </div>
+  </section>
+  <section id="livestream">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Worship with us online</div>
+        <h2>Gospel Server Livestream</h2>
+        <p>Join our live worship, Gospel programmes, and special broadcasts on YouTube.</p>
+      </div>
+      <div class="verse" style="max-width:850px;margin:0 auto;text-align:center">
+        <div style="color:var(--gold);font-weight:bold;letter-spacing:2px;margin-bottom:12px">LIVE ON YOUTUBE</div>
+        <h3 style="color:#fff;font-size:1.6rem;margin:0 0 10px">Watch Gospel Server Live</h3>
+        <p style="color:#d8dfeb;margin:0 auto 22px;max-width:620px">When a livestream is active, open our YouTube live page to watch and participate in the broadcast. When we are offline, you can explore our channel videos.</p>
+        <a class="btn" href="https://www.youtube.com/@GospelServer/live" target="_blank" rel="noopener">Open Gospel Server Live</a>
+        <p style="font-size:.85rem;color:#d8dfeb;margin:18px 0 0">Livestreams appear here on YouTube when the channel starts broadcasting.</p>
+      </div>
+    </div>
+  </section>
+  <section class="videos" id="prayer">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">You are not alone</div><h2>Prayer Requests & Testimonies</h2><p>Share a prayer request or tell us how God has encouraged you.</p></div>
+      <div class="contact-grid">
+        <div class="form-card">
+          <h3>Send a Prayer Request</h3><p>We would be honoured to know how we can pray with you.</p>
+          <form onsubmit="sendPrayer(event)"><input id="prayerName" placeholder="Your name (optional)"><textarea id="prayerText" placeholder="Write your prayer request" required></textarea><button class="btn" type="submit">Prepare prayer email</button></form>
+          <p class="privacy-note">This opens your email application; the website does not store or submit your request. Please avoid including highly sensitive personal information. For emergencies, contact local emergency services or someone you trust.</p>
+        </div>
+        <div class="form-card">
+          <h3>Share a Testimony</h3><p>Share an encouraging story of faith, hope, or answered prayer.</p>
+          <form onsubmit="sendTestimony(event)"><input id="testimonyName" placeholder="Your name (optional)"><textarea id="testimonyText" placeholder="Write your testimony" required></textarea>
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:#586174"><input id="testimonyConsent" type="checkbox" required style="width:auto;margin-top:5px"> I agree that Gospel Server may contact me about this testimony. It will not be published without my separate permission.</label>
+            <button class="btn" type="submit">Prepare testimony email</button></form>
+          <p class="privacy-note">Your testimony is not published automatically. Obtain separate permission before sharing it publicly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="cta"><div class="wrap"><h2>Let the message of hope reach more people.</h2><p>Watch, learn, share, and invite others to grow in faith with Gospel Server.</p><a class="btn" href="#contact">Connect with us</a></div></section>
   <section id="contact">
     <div class="wrap"><div class="section-head"><div class="eyebrow">We would love to hear from you</div><h2>Contact Gospel Server</h2><p>Send a message, share a testimony, or ask a question.</p></div>
@@ -90,7 +144,11 @@
 <script>
   function toggleMenu(){const n=document.getElementById('nav');n.classList.toggle('open');document.querySelector('.menu').setAttribute('aria-expanded',n.classList.contains('open'))}
   function closeMenu(){document.getElementById('nav').classList.remove('open')}
-  function sendMessage(e){e.preventDefault();const recipient='gospelserver7@gmail.com';const subject=encodeURIComponent('Message from Gospel Server website');const body=encodeURIComponent('Name: '+name.value+'\\nEmail: '+email.value+'\\n\\n'+message.value);location.href='mailto:'+recipient+'?subject='+subject+'&body='+body}
+  function sendMessage(e){e.preventDefault();const subject=encodeURIComponent('Message from Gospel Server website');const body=encodeURIComponent('Name: '+document.getElementById('name').value+'\\nEmail: '+document.getElementById('email').value+'\\n\\n'+document.getElementById('message').value);location.href='mailto:gospelserver7@gmail.com?subject='+subject+'&body='+body}
+  function sendPrayer(e){e.preventDefault();const subject=encodeURIComponent('Prayer request for Gospel Server');const body=encodeURIComponent('Name: '+(document.getElementById('prayerName').value||'Not provided')+'\\n\\nPrayer request:\\n'+document.getElementById('prayerText').value);location.href='mailto:gospelserver7@gmail.com?subject='+subject+'&body='+body}
+  function sendTestimony(e){e.preventDefault();const subject=encodeURIComponent('Testimony shared with Gospel Server');const body=encodeURIComponent('Name: '+(document.getElementById('testimonyName').value||'Not provided')+'\\n\\nTestimony:\\n'+document.getElementById('testimonyText').value+'\\n\\nI understand this testimony will not be published without separate permission.');location.href='mailto:gospelserver7@gmail.com?subject='+subject+'&body='+body}
+  const verses=[['“The LORD is my shepherd; I shall not want.”','PSALM 23:1'],['“I can do all things through Christ which strengtheneth me.”','PHILIPPIANS 4:13'],['“The LORD is good, a strong hold in the day of trouble.”','NAHUM 1:7'],['“Be strong and of a good courage; be not afraid.”','JOSHUA 1:9'],['“God is our refuge and strength, a very present help in trouble.”','PSALM 46:1'],['“Trust in the LORD with all thine heart.”','PROVERBS 3:5'],['“Rejoice in the Lord alway: and again I say, Rejoice.”','PHILIPPIANS 4:4']];
+  const dayNumber=Math.floor(Date.now()/86400000);const verse=verses[((dayNumber%verses.length)+verses.length)%verses.length];document.getElementById('dailyVerseText').textContent=verse[0];document.getElementById('dailyVerseRef').textContent=verse[1];
   document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>
