@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gospel Server | Admin Dashboard</title>
+<style>
+:root{--navy:#101a2b;--navy2:#17263d;--gold:#d6ad61;--ink:#172033;--muted:#667085}
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:var(--ink);font:16px Arial,sans-serif;line-height:1.5}
+header{background:var(--navy);color:white;padding:18px 0;border-bottom:3px solid var(--gold)}
+.wrap{width:min(1100px,94%);margin:auto}.brand{font-weight:800;letter-spacing:1px}.brand span{color:var(--gold)}
+main{padding:35px 0}.panel{background:white;border:1px solid #e3e6eb;border-radius:10px;padding:24px;margin:18px 0;box-shadow:0 5px 20px #101a2b0b}
+h1,h2{color:var(--navy)}label{display:block;font-weight:700;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd2dc;border-radius:6px;font:inherit}
+textarea{min-height:120px;resize:vertical}button,.btn{background:var(--gold);color:#182235;border:0;border-radius:6px;padding:11px 17px;font-weight:700;cursor:pointer}
+button.secondary{background:var(--navy);color:white}button.danger{background:#9d2b2b;color:white}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#app{display:none}.status{padding:10px;border-radius:6px;background:#eef2f6;margin:12px 0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e7e9ee;vertical-align:top}th{background:#f4f5f7}
+.small{color:var(--muted);font-size:.9rem}.hidden{display:none}
+@media(max-width:650px){.row{grid-template-columns:1fr}table{font-size:.86rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand">GOSPEL <span>SERVER</span> — ADMIN</div></header>
+<main class="wrap">
+  <section id="login" class="panel">
+    <h1>Administrator sign in</h1>
+    <p class="small">Sign in using the administrator account you created in Supabase Authentication.</p>
+    <form id="loginForm">
+      <label for="email">Administrator email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <p><button type="submit">Sign in</button></p>
+    </form>
+    <div id="loginStatus" class="status" role="status"></div>
+    <p class="small"><a href="index.html">Return to Gospel Server website</a></p>
+  </section>
+
+  <section id="app">
+    <div class="panel toolbar">
+      <div style="flex:1"><h1 style="margin:0">Content dashboard</h1><div id="who" class="small"></div></div>
+      <button id="logout" class="secondary">Sign out</button>
+    </div>
+    <div class="panel">
+      <h2>Manage website content</h2>
+      <p class="small">Choose a content type, complete the fields, then save as a draft or publish. Only published items appear on the public website.</p>
+      <label for="tableSelect">Content type</label>
+      <select id="tableSelect">
+        <option value="teachings">Teachings</option><option value="daily_verses">Daily Bible verses</option>
+        <option value="videos">Videos</option><option value="bible_studies">Bible studies</option>
+        <option value="events">Events</option><option value="resources">Resources</option>
+      </select>
+      <form id="contentForm">
+        <input type="hidden" id="recordId">
+        <div id="fields"></div>
+        <div class="toolbar" style="margin-top:18px">
+          <button type="submit">Save content</button><button type="button" id="reset" class="secondary">Clear form</button>
+        </div>
+      </form>
+      <div id="saveStatus" class="status" role="status"></div>
+    </div>
+    <div class="panel">
+      <div class="toolbar"><h2 style="margin:0;flex:1">Saved content</h2><button id="refresh" class="secondary">Refresh list</button></div>
+      <div id="records"></div>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const schemas={
+ teachings:[['title','Title','text',true],['slug','URL slug','text'],['summary','Short summary','textarea'],['body','Full teaching content','textarea'],['category','Category','text']],
+ daily_verses:[['verse_reference','Bible reference','text',true],['verse_text','Verse text','textarea',true],['reflection','Reflection','textarea'],['verse_date','Date','date']],
+ videos:[['title','Video title','text',true],['youtube_url','YouTube video URL','url',true],['description','Description','textarea']],
+ bible_studies:[['title','Study title','text',true],['passage','Bible passage','text'],['content','Study content','textarea']],
+ events:[['title','Event title','text',true],['description','Description','textarea'],['event_date','Event date and time','datetime-local'],['location','Location','text'],['image_url','Image URL (optional)','url']],
+ resources:[['title','Resource title','text',true],['description','Description','textarea'],['file_url','Download URL','url']]
+};
+const $=id=>document.getElementById(id);
+let currentTable='teachings';
+function status(id,msg){$(id).textContent=msg}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderFields(row={}){
+ $('fields').innerHTML=schemas[currentTable].map(([key,label,type,required])=>{
+   const val=row[key]??'';
+   const value=type==='datetime-local'&&val?new Date(val).toISOString().slice(0,16):val;
+   const tag=type==='textarea'?'textarea':'input';
+   const attrs=type==='textarea'?'':` type="${type}"`;
+   return `<label for="f_${key}">${label}</label><${tag} id="f_${key}" ${attrs} ${required?'required':''}>${type==='textarea'?esc(value):''}</${tag}>`;
+ }).join('')+`<label><input id="published" type="checkbox" style="width:auto" ${row.published?'checked':''}> Publish this content</label>`;
+}
+function resetForm(){ $('recordId').value=''; renderFields(); status('saveStatus',''); }
+async function loadRecords(){
+ currentTable=$('tableSelect').value;
+ const {data,error}=await supabase.from(currentTable).select('*').order('created_at',{ascending:false}).limit(100);
+ if(error){status('records','Unable to load records: '+error.message);return}
+ if(!data.length){$('records').innerHTML='<p class="small">No content has been added yet.</p>';return}
+ const titleField=schemas[currentTable][0][0];
+ $('records').innerHTML=`<table><thead><tr><th>Title</th><th>Status</th><th>Actions</th></tr></thead><tbody>${data.map(r=>`<tr><td>${esc(r[titleField]||r.verse_reference)}</td><td>${r.published?'Published':'Draft'}</td><td><button data-edit="${r.id}">Edit</button> <button class="danger" data-delete="${r.id}">Delete</button></td></tr>`).join('')}</tbody></table>`;
+ $('records').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editRecord(data.find(r=>r.id===b.dataset.edit))));
+ $('records').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteRecord(b.dataset.delete)));
+}
+function editRecord(row){$('recordId').value=row.id;renderFields(row);window.scrollTo({top:0,behavior:'smooth'});status('saveStatus','Editing selected item.')}
+async function deleteRecord(id){if(!confirm('Delete this item permanently?'))return;const {error}=await supabase.from(currentTable).delete().eq('id',id);status('saveStatus',error?'Delete failed: '+error.message:'Content deleted.');await loadRecords()}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();status('loginStatus','Signing in…');const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){status('loginStatus','Sign-in failed: '+error.message);return}await showApp(data.user)});
+async function showApp(user){
+ $('login').style.display='none';$('app').style.display='block';$('who').textContent='Signed in as '+user.email;
+ const {data,error}=await supabase.rpc('is_gospel_admin');
+ if(error||data!==true){await supabase.auth.signOut();$('app').style.display='none';$('login').style.display='block';status('loginStatus','This account is not authorized as a Gospel Server administrator. Check the admin_users entry.');return}
+ await loadRecords();
+}
+$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();$('app').style.display='none';$('login').style.display='block';$('loginForm').reset();status('loginStatus','You have signed out.')});
+$('tableSelect').addEventListener('change',()=>{currentTable=$('tableSelect').value;resetForm();loadRecords()});
+$('refresh').addEventListener('click',loadRecords);$('reset').addEventListener('click',resetForm);
+$('contentForm').addEventListener('submit',async e=>{
+ e.preventDefault();const row={};schemas[currentTable].forEach(([key,,type])=>{const el=$('f_'+key);if(el){let v=el.value.trim();if(type==='datetime-local'&&v)v=new Date(v).toISOString();row[key]=v||null}});
+ row.published=$('published').checked;
+ const id=$('recordId').value;
+ const query=id?supabase.from(currentTable).update(row).eq('id',id):supabase.from(currentTable).insert(row);
+ const {error}=await query;
+ status('saveStatus',error?'Save failed: '+error.message:'Saved successfully.');
+ if(!error){resetForm();await loadRecords()}
+});
+const {data:{session}}=await supabase.auth.getSession();if(session?.user)await showApp(session.user);else renderFields();
+</script>
+</body></html>

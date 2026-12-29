@@ -140,7 +140,7 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap foot"><div><strong>GOSPEL SERVER</strong> — Sharing the Gospel. Inspiring Lives.</div><div>© <span id="year"></span> Gospel Server. All rights reserved.</div></div></footer>
+<footer><div class="wrap foot"><div><strong>GOSPEL SERVER</strong> — Sharing the Gospel. Inspiring Lives.</div><div>© <span id="year"></span> Gospel Server. All rights reserved. · <a href="admin.html">Admin</a></div></div></footer>
 <script>
   function toggleMenu(){const n=document.getElementById('nav');n.classList.toggle('open');document.querySelector('.menu').setAttribute('aria-expanded',n.classList.contains('open'))}
   function closeMenu(){document.getElementById('nav').classList.remove('open')}
@@ -151,5 +151,80 @@
   const dayNumber=Math.floor(Date.now()/86400000);const verse=verses[((dayNumber%verses.length)+verses.length)%verses.length];document.getElementById('dailyVerseText').textContent=verse[0];document.getElementById('dailyVerseRef').textContent=verse[1];
   document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+  import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js';
+  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  async function loadPublishedContent() {
+    try {
+      const { data: verse } = await supabase.from('daily_verses')
+        .select('verse_reference,verse_text').eq('published', true)
+        .order('verse_date', { ascending: false }).limit(1).maybeSingle();
+      if (verse) {
+        document.getElementById('dailyVerseText').textContent = '“' + verse.verse_text + '”';
+        document.getElementById('dailyVerseRef').textContent = verse.verse_reference;
+      }
+
+      const { data: teachings } = await supabase.from('teachings')
+        .select('title,summary').eq('published', true).order('created_at', {ascending:false});
+      const teachingGrid = document.querySelector('#teachings .cards');
+      (teachings || []).forEach(item => {
+        const card = document.createElement('article'); card.className='card';
+        const top=document.createElement('div'); top.className='card-top'; top.textContent='✝';
+        const body=document.createElement('div'); body.className='card-body';
+        const title=document.createElement('h3'); title.textContent=item.title;
+        const summary=document.createElement('p'); summary.textContent=item.summary || '';
+        body.append(title,summary); card.append(top,body); teachingGrid.append(card);
+      });
+
+      const { data: videos } = await supabase.from('videos')
+        .select('title,youtube_url,description').eq('published',true).order('created_at',{ascending:false});
+      const videoGrid=document.querySelector('#videos .cards');
+      (videos || []).forEach(item => {
+        const id=extractYoutubeId(item.youtube_url); if(!id) return;
+        const card=document.createElement('article'); card.className='card';
+        const frame=document.createElement('iframe'); frame.className='video-frame';
+        frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);
+        frame.title=item.title; frame.loading='lazy'; frame.allowFullscreen=true;
+        const body=document.createElement('div'); body.className='video-body';
+        const title=document.createElement('h3'); title.textContent=item.title;
+        const desc=document.createElement('p'); desc.textContent=item.description || '';
+        body.append(title,desc); card.append(frame,body); videoGrid.append(card);
+      });
+
+      const { data: studies } = await supabase.from('bible_studies')
+        .select('title,passage,content').eq('published',true).order('created_at',{ascending:false});
+      if(studies?.length) {
+        const section=document.querySelector('#bible-study .cards');
+        studies.forEach(item=>{
+          const card=document.createElement('article'); card.className='card';
+          const body=document.createElement('div'); body.className='card-body';
+          const title=document.createElement('h3'); title.textContent=item.title;
+          const passage=document.createElement('p'); passage.textContent='Read: '+(item.passage||'');
+          const content=document.createElement('p'); content.textContent=item.content||'';
+          body.append(title,passage,content); card.append(body); section.append(card);
+        });
+      }
+    } catch (error) {
+      console.warn('Gospel Server online content could not be loaded; showing the existing website content.', error);
+    }
+  }
+  function extractYoutubeId(value) {
+    try {
+      const url=new URL(value);
+      if(url.hostname.includes('youtu.be')) return url.pathname.slice(1);
+      if(url.hostname.includes('youtube.com')) {
+        if(url.pathname==='/watch') return url.searchParams.get('v');
+        const match=url.pathname.match(/\/(embed|shorts)\/([^/]+)/);
+        return match ? match[2] : null;
+      }
+    } catch(e) {}
+    return null;
+  }
+  loadPublishedContent();
+</script>
+
 </body>
 </html>
